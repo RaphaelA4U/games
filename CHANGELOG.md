@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.0 (2026-12-03)
+- Poker joins the library: Texas Hold'em at a real table, against bots or friends online, and as a battle in the BM Beheer chat (made by Jip). History, play a seed and leaderboards work for poker too: the server replays every match with `poker --verify` before it counts, and the best place (then the fewest hands) ranks first.
+
 ## v1.4.1 (2026-11-12)
 - A games host stays current by itself: `games --list --json` (which BM Beheer asks every few minutes) starts `games --update-all` in the background at most once an hour. That updates the library and every installed game in place; a running game keeps its code and the next start uses the new version. `games --update-all` also works by hand.
 

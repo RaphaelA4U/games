@@ -18,7 +18,8 @@ import sys
 import tempfile
 import time
 
-PACKAGES = {"yahtzee": "yahtzee_app", "solitaire": "solitaire_app", "sudoku": "sudoku_app"}
+PACKAGES = {"yahtzee": "yahtzee_app", "solitaire": "solitaire_app", "sudoku": "sudoku_app",
+            "poker": "poker_app"}
 TIMEOUT = 20
 
 
