@@ -205,6 +205,69 @@
         "|A♠| |K♥|",
         "'--' '--'"
       ],
+      "play": {
+        "seed_flag": "--seed",
+        "seed_max": 999999,
+        "extra_args": [],
+        "settings": [
+          {
+            "id": "level",
+            "label": "Bots",
+            "flag": "--level",
+            "choices": [
+              "easy",
+              "medium",
+              "hard",
+              "mixed"
+            ],
+            "default": "medium",
+            "ranked": true
+          },
+          {
+            "id": "stack",
+            "label": "Chips",
+            "flag": "--stack",
+            "choices": [
+              "1000",
+              "1500",
+              "3000"
+            ],
+            "default": "1500",
+            "ranked": true
+          },
+          {
+            "id": "blinds",
+            "label": "Blinds",
+            "flag": "--blinds",
+            "choices": [
+              "fast",
+              "normal",
+              "slow"
+            ],
+            "default": "normal",
+            "ranked": true
+          },
+          {
+            "id": "seats",
+            "label": "Seats",
+            "flag": "--seats",
+            "choices": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "default": "6",
+            "ranked": true
+          }
+        ],
+        "history": "games.jsonl",
+        "result": {
+          "time": null,
+          "score": "score"
+        }
+      },
       "stats": {
         "list": "games",
         "best": "best_pot",

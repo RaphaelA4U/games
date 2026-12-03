@@ -154,7 +154,7 @@ async def test_play_a_seed_with_settings(fake_home):
         await pilot.press("enter")
         assert ran[-1][1:] == ["--seed", "47", "--difficulty", "master"]
         await pilot.press("up", "up", "right")  # the game row: next game, its own defaults
-        assert app.screen.game["id"] == "yahtzee" and app.screen.settings["rules"] == "official"
+        assert app.screen.game["id"] == "poker" and app.screen.settings["level"] == "medium"
 
 
 def test_history_survives_odd_lines_and_unseeded_games(fake_home):
