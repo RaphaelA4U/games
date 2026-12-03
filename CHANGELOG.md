@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.2 (2026-12-03)
+- The tests run with a plain `pytest` again (CI was red since v1.5.0).
+
 ## v1.5.1 (2026-12-03)
 - A games host also installs a game that is new in the registry, in the same hourly background update (`games --update-all --install-missing`). A new game reaches the BM Beheer chat without restarting the host.
 

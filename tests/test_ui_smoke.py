@@ -1,7 +1,7 @@
 import pytest
 
 from games_app.ui.app import BootScreen, GamesApp, LibraryScreen, Shelf, TextPage
-from tests.test_library import fake_install
+from test_library import fake_install
 
 SIZE = (110, 40)
 
