@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.1 (2026-12-03)
+- A games host also installs a game that is new in the registry, in the same hourly background update (`games --update-all --install-missing`). A new game reaches the BM Beheer chat without restarting the host.
+
 ## v1.5.0 (2026-12-03)
 - Poker joins the library: Texas Hold'em at a real table, against bots or friends online, and as a battle in the BM Beheer chat (made by Jip). History, play a seed and leaderboards work for poker too: the server replays every match with `poker --verify` before it counts, and the best place (then the fewest hands) ranks first.
 

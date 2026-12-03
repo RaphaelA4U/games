@@ -34,7 +34,7 @@ def main() -> None:
     from .library import install_all, list_games, load_registry, game_command, update_all, update_all_in_background
 
     if args.update_all:
-        for line in update_all():
+        for line in update_all(install_missing=args.install_missing):
             print(line)
         return
 

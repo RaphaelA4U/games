@@ -276,9 +276,10 @@ def _update_stamp() -> Path:
     return Path.home() / ".config" / "games" / "last-update-all"
 
 
-def update_all() -> list[str]:
+def update_all(install_missing: bool = False) -> list[str]:
     """Update the library and every installed game in place, each with its own updater (git pull +
-    dependencies). A running game keeps the code it loaded; its next start uses the new version."""
+    dependencies). A running game keeps the code it loaded; its next start uses the new version.
+    With install_missing (a games host) a game new in the registry is installed too."""
     from .update import quick_sync_update
 
     out = []
@@ -297,12 +298,23 @@ def update_all() -> list[str]:
             out.append(f"{game['id']}: {'ok' if rc == 0 else f'exit {rc}'}")
         except (OSError, subprocess.SubprocessError) as err:
             out.append(f"{game['id']}: failed ({err})")
+    if install_missing:
+        for game in load_registry():   # read again: the library update above may have added a game
+            if game_command(game):
+                continue
+            try:
+                rc = subprocess.run(install_command(game), env=install_env(game), cwd=str(Path.home()),
+                                    stdin=subprocess.DEVNULL, capture_output=True, timeout=1800).returncode
+                out.append(f"{game['id']}: {'installed' if rc == 0 else f'install exit {rc}'}")
+            except (OSError, subprocess.SubprocessError) as err:
+                out.append(f"{game['id']}: install failed ({err})")
     return out
 
 
 def update_all_in_background(now: Optional[float] = None) -> bool:
-    """At most once an hour, start `games --update-all` detached (used by `--list --json`, which
-    BM Beheer asks every few minutes, so its games host stays on the newest versions)."""
+    """At most once an hour, start `games --update-all --install-missing` detached (used by
+    `--list --json`, which BM Beheer asks every few minutes, so its games host stays on the newest
+    versions and gets a game that is new in the registry without a restart)."""
     import time as _time
 
     now = now if now is not None else _time.time()
@@ -315,7 +327,7 @@ def update_all_in_background(now: Optional[float] = None) -> bool:
     try:
         stamp.parent.mkdir(parents=True, exist_ok=True)
         stamp.write_text(str(int(now)))
-        subprocess.Popen([sys.executable, "-m", "games_app", "--update-all"], cwd=str(Path.home()),
+        subprocess.Popen([sys.executable, "-m", "games_app", "--update-all", "--install-missing"], cwd=str(Path.home()),
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          start_new_session=not IS_WINDOWS)
         return True

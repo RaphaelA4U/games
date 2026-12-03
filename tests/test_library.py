@@ -82,7 +82,7 @@ def test_list_json_keeps_a_games_host_current_once_an_hour(fake_home, monkeypatc
     os.utime(stamp, (10_000, 10_000))
     assert library.update_all_in_background(now=10_000 + 600) is False   # 10 minutes later: not again
     assert library.update_all_in_background(now=10_000 + 3700) is True   # an hour later: again
-    assert len(started) == 2 and started[0][-1] == "--update-all"
+    assert len(started) == 2 and started[0][-2:] == ["--update-all", "--install-missing"]
 
 
 def test_update_all_runs_each_installed_games_own_updater(fake_home, monkeypatch):
@@ -100,3 +100,22 @@ def test_update_all_runs_each_installed_games_own_updater(fake_home, monkeypatch
     out = library.update_all()
     assert out[0] == "games: up to date" and "sudoku: ok" in out
     assert calls == [[str(py), "-c", "from sudoku_app.update import quick_sync_update; quick_sync_update()"]]
+
+
+def test_a_games_host_installs_a_game_new_in_the_registry(fake_home, monkeypatch):
+    for g in library.load_registry():
+        if g["id"] != "poker":
+            fake_install(fake_home, g["id"], "1.0.0")
+    monkeypatch.setattr("games_app.update.quick_sync_update", lambda: True)
+    monkeypatch.setattr(library, "game_command", lambda g: None if g["id"] == "poker" else ["x"])
+    calls = []
+
+    class Done:
+        returncode = 0
+
+    monkeypatch.setattr(library.subprocess, "run", lambda cmd, **kw: calls.append((cmd, kw.get("env"))) or Done())
+    assert "poker: installed" not in library.update_all()            # by hand: only updates
+    out = library.update_all(install_missing=True)
+    assert out[0] == "games: updated" and "poker: installed" in out
+    cmd, env = calls[-1]
+    assert "RaphaelA4U/poker" in cmd[-1] and env["POKER_YES"] == "1"
